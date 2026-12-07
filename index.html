@@ -3676,22 +3676,45 @@
         if(!["http:","https:"].includes(base.protocol))throw new Error("The puzzle API must use HTTP or HTTPS.");
         return new URL(path,base);
       }
+      let bundledPuzzlesPromise=null;
+      // Static hosting (for example GitHub Pages) has no puzzle API, so the bundled rated puzzles are used instead.
+      function loadBundledPuzzles() {
+        if(!bundledPuzzlesPromise) {
+          bundledPuzzlesPromise=(async()=>{
+            const response=await fetch(new URL("./puzzles.json",document.baseURI));
+            if(!response.ok)throw new Error(`The bundled puzzle collection could not be loaded (HTTP ${response.status}).`);
+            const puzzles=await response.json();
+            if(!Array.isArray(puzzles)||!puzzles.length)throw new Error("The bundled puzzle collection is empty.");
+            return puzzles;
+          })().catch(error=>{bundledPuzzlesPromise=null;throw error;});
+        }
+        return bundledPuzzlesPromise;
+      }
+      async function requestBundledPuzzleApi(path) {
+        const puzzles=await loadBundledPuzzles();
+        const url=new URL(path,"http://localhost/");
+        if(url.pathname.endsWith("/status"))return {ready:true,dataset:"bundled",total:puzzles.length,invalidRows:0};
+        const offset=Math.max(0,Number.parseInt(url.searchParams.get("offset")||"0",10)||0);
+        const limit=Math.min(64,Math.max(1,Number.parseInt(url.searchParams.get("limit")||"16",10)||16));
+        return {offset,total:puzzles.length,puzzles:puzzles.slice(offset,offset+limit).map((puzzle,position)=>({index:offset+position,puzzle}))};
+      }
       async function requestPuzzleApi(path) {
         let response;
         try {
           response=await fetch(puzzleApiUrl(path));
         } catch(error) {
-          if(error instanceof TypeError) {
-            throw new Error("Cannot reach the puzzle data service. Run `npm start` in the project folder; with Live Server, keep that local API server running too.");
-          }
+          if(error instanceof TypeError)return requestBundledPuzzleApi(path);
           throw error;
         }
         let payload=null;
         try { payload=await response.json(); }
         catch(error) {
-          if(response.ok)throw new Error(`The puzzle data service returned invalid JSON: ${error.message}`);
+          if(response.ok)return requestBundledPuzzleApi(path);
         }
-        if(!response.ok)throw new Error(payload?.error||`Puzzle data request failed (HTTP ${response.status}).`);
+        if(!response.ok) {
+          if([404,405,501,502,503,504].includes(response.status))return requestBundledPuzzleApi(path);
+          throw new Error(payload?.error||`Puzzle data request failed (HTTP ${response.status}).`);
+        }
         return payload;
       }
       function loadPuzzleCollection() {
