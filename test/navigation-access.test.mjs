@@ -21,6 +21,20 @@ test("Classroom and achievements remain reachable through explicit navigation", 
   assert.ok(css.includes('#lobby[data-page="achievements"] .lobby-dashboard > :not(.profile-stats):not(#journeyCard) { display: none;'));
 });
 
+test("the premium homepage exposes its original copy and working screen shortcuts", async () => {
+  const html = await readFile(new URL("../index.html", import.meta.url), "utf8");
+  assert.match(html, /<h1 id="lobbyTitle">Your next move awaits\.<\/h1>/);
+  assert.match(html, /id="heroAcademyButton"[^>]*>Explore Academy<\/button>/);
+  for (const id of ["homeTop", "playTop", "onlineTop", "trainingTop", "academyTop", "classroomTop", "settingsTop", "homePuzzlesButton", "homeOnlineButton"]) {
+    assert.ok(html.includes(`id="${id}"`), `navigation is missing ${id}`);
+  }
+  assert.match(html, /homeTop"\)\.addEventListener\("click",\(\)=>openLobbyPage\("play"\)\)/);
+  assert.match(html, /playTop"\)\.addEventListener\("click",\(\)=>openLobbyPage\("play",true\)\)/);
+  assert.match(html, /homePuzzlesButton"\)\.addEventListener\("click",\(\)=>openLobbyPage\("puzzles"\)\)/);
+  assert.match(html, /homeOnlineButton"\)\.addEventListener\("click",openOnline\)/);
+  assert.match(html, /function openLobbyPage\(page,focusGameOptions=false\)[\s\S]*?if\(matchActive\)/);
+});
+
 test("application startup does not call an undefined audio-preferences loader", async () => {
   const html = await readFile(new URL("../index.html", import.meta.url), "utf8");
   assert.doesNotMatch(html, /loadAudioPreferencesFromArchive/);

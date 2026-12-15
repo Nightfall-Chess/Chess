@@ -2,13 +2,14 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 
-const [html, themes, visual, worker, redesign, contrast] = await Promise.all([
+const [html, themes, visual, worker, redesign, contrast, premium] = await Promise.all([
   readFile(new URL("../index.html", import.meta.url), "utf8"),
   readFile(new URL("../nightfall-themes.css", import.meta.url), "utf8"),
   readFile(new URL("../nightfall-visual-system.css", import.meta.url), "utf8"),
   readFile(new URL("../service-worker.js", import.meta.url), "utf8"),
   readFile(new URL("../nightfall-redesign.css", import.meta.url), "utf8"),
-  readFile(new URL("../nightfall-theme-contrast.css", import.meta.url), "utf8")
+  readFile(new URL("../nightfall-theme-contrast.css", import.meta.url), "utf8"),
+  readFile(new URL("../nightfall-premium.css", import.meta.url), "utf8")
 ]);
 
 test("website themes live in their own Settings section", () => {
@@ -41,20 +42,24 @@ test("all six complete website themes have centralized design tokens", () => {
 });
 
 test("the final theme stylesheet loads after other visual effects and is precached", () => {
-  const themeLink = html.indexOf('href="./nightfall-themes.css?v=5"');
+  const themeLink = html.indexOf('href="./nightfall-themes.css?v=6"');
   const visualLink = html.indexOf('href="./nightfall-visual-system.css?v=2"');
+  const premiumLink = html.indexOf('href="./nightfall-premium.css?v=4"');
   const orbitLink = html.indexOf('href="./orbit-enhancements.css?v=1"');
   assert.ok(themeLink > orbitLink, "theme tokens must load after Orbit effects");
   assert.ok(visualLink > themeLink, "visual system must load after theme tokens");
+  assert.ok(premiumLink > html.indexOf('href="./nightfall-3d-board.css?v=1"'), "premium layer must load after existing board styles");
   assert.match(worker, /const CACHE_VERSION = "nightfall-v[0-9]+"/);
-  assert.ok(worker.includes('"./nightfall-themes.css?v=5"'));
+  assert.ok(worker.includes('"./nightfall-themes.css?v=6"'));
   assert.ok(worker.includes('"./nightfall-visual-system.css?v=2"'));
   assert.ok(worker.includes('"./nightfall-theme-contrast.css?v=5"'));
+  assert.ok(worker.includes('"./nightfall-premium.css?v=4"'));
   assert.ok(html.includes('href="./nightfall-theme-contrast.css?v=5"'));
   assert.ok(worker.includes('"./assets/nightfall-king-mask.svg"'));
   assert.ok(html.includes('class="hero-king-art"'));
   assert.ok(visual.includes('#gameScreen.layout'));
   assert.ok(visual.includes('#lobby[data-page=play] .lobby-dashboard'));
+  assert.match(premium, /prefers-reduced-motion:\s*reduce/);
   assert.ok(!redesign.includes('#lobby[data-page="play"] .lobby-dashboard > :not(.profile-stats)'));
 });
 

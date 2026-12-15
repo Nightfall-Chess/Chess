@@ -1,0 +1,110 @@
+/* Nightfall's current product direction: midnight blue, cyan light and calm motion. */
+html[data-theme] .home-shortcuts {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+html[data-theme] .home-shortcut {
+  min-height: 88px;
+  border-color: color-mix(in srgb, var(--theme-accent) 15%, var(--theme-line));
+  background:
+    radial-gradient(ellipse at 100% 0, color-mix(in srgb, var(--theme-accent) 8%, transparent), transparent 58%),
+    var(--theme-card-gradient);
+}
+
+html[data-theme] .home-shortcut:hover {
+  border-color: color-mix(in srgb, var(--theme-accent) 54%, var(--theme-line));
+  box-shadow: var(--theme-shadow), 0 0 25px color-mix(in srgb, var(--theme-accent) 8%, transparent);
+  transform: translateY(-2px);
+}
+
+html[data-theme] .header-actions button {
+  gap: 7px;
+  white-space: nowrap;
+}
+
+html[data-theme] .header-actions .ui-icon {
+  flex: 0 0 16px;
+  width: 16px;
+  height: 16px;
+}
+
+html[data-theme] .lobby-navigation {
+  border-color: color-mix(in srgb, var(--theme-accent) 18%, var(--theme-line));
+}
+
+html[data-theme] .lobby-nav-button.active {
+  color: var(--theme-accent-strong);
+}
+
+html[data-theme] .lobby-hero {
+  background-image:
+    radial-gradient(ellipse at 76% 48%, color-mix(in srgb, var(--theme-accent) 14%, transparent), transparent 30rem),
+    url("./assets/nightfall-menu-art.svg"),
+    var(--theme-hero-gradient);
+}
+
+@media (max-width: 900px) {
+  html[data-theme] .home-shortcuts {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  html[data-theme] #gameScreen.layout {
+    display: block;
+    width: 100%;
+    max-width: 760px;
+  }
+
+  html[data-theme] #gameScreen .play-area {
+    width: 100%;
+    min-width: 0;
+  }
+
+  html[data-theme] #gameScreen .board-frame {
+    width: min(100%, var(--board-size));
+    max-width: 100%;
+  }
+}
+
+@media (max-width: 680px) {
+  html[data-theme] .header-actions {
+    grid-template-columns: repeat(auto-fit, minmax(78px, 1fr));
+  }
+
+  html[data-theme] .lobby-hero {
+    background-image:
+      radial-gradient(ellipse at 76% 48%, color-mix(in srgb, var(--theme-accent) 14%, transparent), transparent 30rem),
+      var(--theme-hero-gradient);
+    background-position: center;
+  }
+
+  html[data-theme] .lobby-navigation {
+    scrollbar-width: none;
+  }
+
+  html[data-theme] .lobby-navigation::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+@media (min-width: 361px) and (max-width: 460px) {
+  html[data-theme] .home-shortcuts {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 360px) {
+  html[data-theme] .header-actions {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  html[data-theme] .home-shortcuts {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html[data-theme] .home-shortcut,
+  html[data-theme] .header-actions button {
+    transition: none;
+  }
+}

@@ -1929,6 +1929,8 @@
     }
   </style>
   <link rel="stylesheet" href="./orbit-chat.css">
+  <link rel="stylesheet" href="./nightfall-3d-board.css?v=1">
+  <link rel="stylesheet" href="./nightfall-premium.css?v=4">
 </head>
 <body>
   <svg class="icon-sprite" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">
@@ -1936,6 +1938,7 @@
     <symbol id="icon-training" viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2Z"/></symbol>
     <symbol id="icon-online" viewBox="0 0 24 24"><path d="M21 11.5a8.4 8.4 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.4 8.4 0 0 1-3.8-.9L3 21l1.9-5.7a8.4 8.4 0 0 1-.9-3.8A8.5 8.5 0 0 1 8.7 3.9a8.4 8.4 0 0 1 3.8-.9h.5a8.5 8.5 0 0 1 8 8z"/><path d="M8 12h.01M12 12h.01M16 12h.01"/></symbol>
     <symbol id="icon-settings" viewBox="0 0 24 24"><path d="M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8Z"/><path d="m19.4 15 .1.1 1.4 1.1-1.4 2.4-1.7-.7a8 8 0 0 1-1.5.9l-.3 1.8h-2.8l-.3-1.8a8 8 0 0 1-1.5-.9l-1.7.7-1.4-2.4 1.4-1.1a7 7 0 0 1 0-1.8l-1.4-1.1 1.4-2.4 1.7.7a8 8 0 0 1 1.5-.9l.3-1.8h2.8l.3 1.8a8 8 0 0 1 1.5.9l1.7-.7 1.4 2.4-1.4 1.1a7 7 0 0 1-.1 1.8Z" transform="translate(-1 -2)"/></symbol>
+    <symbol id="icon-home" viewBox="0 0 24 24"><path d="m3 10 9-7 9 7"/><path d="M5 9v11h14V9M9 20v-6h6v6"/></symbol>
     <symbol id="icon-play" viewBox="0 0 24 24"><path d="m8 5 12 7-12 7z"/></symbol>
     <symbol id="icon-puzzle" viewBox="0 0 24 24"><path d="M4 4h6v3a2 2 0 1 0 4 0V4h6v6h-3a2 2 0 1 0 0 4h3v6h-6v-3a2 2 0 1 0-4 0v3H4v-6h3a2 2 0 1 0 0-4H4z"/></symbol>
     <symbol id="icon-progress" viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="m19 9-5 5-4-4-5 5"/></symbol>
@@ -1957,9 +1960,12 @@
         <div><div class="brand-name">Nightfall Chess</div><div class="brand-caption">A quieter kind of competition</div></div>
       </div>
       <div class="header-actions">
-        <button class="sound-toggle classroom-nav-button" id="classroomTop" type="button"><svg class="ui-icon" aria-hidden="true"><use href="#icon-classroom"></use></svg>Classroom</button>
-        <button class="sound-toggle" id="trainingTop" type="button"><svg class="ui-icon" aria-hidden="true"><use href="#icon-training"></use></svg>Training</button>
+        <button class="sound-toggle" id="homeTop" type="button"><svg class="ui-icon" aria-hidden="true"><use href="#icon-home"></use></svg>Home</button>
+        <button class="sound-toggle" id="playTop" type="button"><svg class="ui-icon" aria-hidden="true"><use href="#icon-play"></use></svg>Play</button>
         <button class="sound-toggle" id="onlineTop" type="button"><svg class="ui-icon" aria-hidden="true"><use href="#icon-online"></use></svg>Online</button>
+        <button class="sound-toggle" id="trainingTop" type="button"><svg class="ui-icon" aria-hidden="true"><use href="#icon-training"></use></svg>Training</button>
+        <button class="sound-toggle" id="academyTop" type="button"><svg class="ui-icon" aria-hidden="true"><use href="#icon-training"></use></svg>Academy</button>
+        <button class="sound-toggle classroom-nav-button" id="classroomTop" type="button"><svg class="ui-icon" aria-hidden="true"><use href="#icon-classroom"></use></svg>Classroom</button>
         <button class="sound-toggle" id="settingsTop" type="button"><svg class="ui-icon" aria-hidden="true"><use href="#icon-settings"></use></svg>Settings</button>
         <button class="subtle-button" id="newGameTop" type="button" hidden>＋ <span>New game</span></button>
         <button class="icon-button" id="flipButton" type="button" aria-label="Flip board" title="Flip board" hidden>↻</button>
@@ -1973,8 +1979,8 @@
           <h1 id="lobbyTitle">Your next move awaits.</h1>
           <p class="lobby-intro">A quieter kind of competition. Settle in, find your rhythm, and let the game unfold.</p>
           <div class="lobby-hero-actions">
-            <button class="primary-button" id="heroPlayButton" type="button">Play now <span aria-hidden="true">↗</span></button>
-            <button class="subtle-button" id="heroAcademyButton" type="button">Explore the Academy</button>
+            <button class="primary-button" id="heroPlayButton" type="button">Play Now <span aria-hidden="true">↗</span></button>
+            <button class="subtle-button" id="heroAcademyButton" type="button">Explore Academy</button>
           </div>
         </div>
         <div class="hero-scene" aria-hidden="true">
@@ -1998,6 +2004,8 @@
         <button class="home-shortcut" id="homeFriendButton" type="button"><span class="home-shortcut-icon" aria-hidden="true"><svg class="ui-icon" aria-hidden="true"><use href="#icon-friend"></use></svg></span><span><strong>Play a friend locally</strong><small>One board, two players</small></span><span class="home-shortcut-arrow" aria-hidden="true">↗</span></button>
         <button class="home-shortcut" id="homeAcademyButton" type="button"><span class="home-shortcut-icon" aria-hidden="true"><svg class="ui-icon" aria-hidden="true"><use href="#icon-training"></use></svg></span><span><strong>Explore the Academy</strong><small>Practice at your own pace.</small></span><span class="home-shortcut-arrow" aria-hidden="true">↗</span></button>
         <button class="home-shortcut" id="homeOpeningsButton" type="button"><span class="home-shortcut-icon" aria-hidden="true"><svg class="ui-icon" aria-hidden="true"><use href="#icon-openings"></use></svg></span><span><strong>Opening explorer</strong><small>Review openings from real master games.</small></span><span class="home-shortcut-arrow" aria-hidden="true">↗</span></button>
+        <button class="home-shortcut" id="homePuzzlesButton" type="button"><span class="home-shortcut-icon" aria-hidden="true"><svg class="ui-icon" aria-hidden="true"><use href="#icon-puzzle"></use></svg></span><span><strong>Chess puzzles</strong><small>Sharpen your tactics with a real position.</small></span><span class="home-shortcut-arrow" aria-hidden="true">↗</span></button>
+        <button class="home-shortcut" id="homeOnlineButton" type="button"><span class="home-shortcut-icon" aria-hidden="true"><svg class="ui-icon" aria-hidden="true"><use href="#icon-online"></use></svg></span><span><strong>Play online</strong><small>Meet a friend for a live match.</small></span><span class="home-shortcut-arrow" aria-hidden="true">↗</span></button>
       </section>
       <div class="lobby-grid">
         <section class="lobby-card">
@@ -2387,11 +2395,15 @@
     <div class="layout" id="gameScreen" hidden>
       <section class="play-area" aria-label="Chess board">
         <div class="player" id="topPlayer"></div>
-        <div class="board-frame"><div class="board" id="board" role="grid" aria-label="Chess board"></div></div>
+        <div class="board-frame" id="boardFrame"><div class="board" id="board" role="grid" aria-label="Chess board"></div></div>
         <div class="board-status">
           <button type="button" class="game-menu-button" id="gameMenuButton" aria-expanded="false" aria-controls="gameSidePanel"><span aria-hidden="true">☰</span> <span>Menu</span></button>
           <div class="status-copy"><span class="status-dot" id="statusDot"></span><span id="statusText" aria-live="polite">White to move</span></div>
           <span class="online-opening-indicator" id="onlineOpeningLabel" hidden aria-live="polite"></span>
+          <div class="board-view-switch" role="group" aria-label="Board perspective">
+            <button type="button" id="boardView2dButton" aria-pressed="true" title="Flat 2D board">2D</button>
+            <button type="button" id="boardView3dButton" aria-pressed="false" title="Cinematic 3D perspective">3D</button>
+          </div>
           <div class="board-tools">
             <button type="button" id="undoButton" aria-label="Undo move" title="Undo move">↶</button>
             <button type="button" id="redoButton" aria-label="Redo move" title="Redo move">↷</button>
@@ -2743,8 +2755,13 @@
         "Open Nightfall on my server":"باز کردن شطرنج شبانه روی سرور من",
         "Use your Tailscale address for devices on your private network, or a secure tunnel URL for friends outside it. The site and game connection will use the same server.":"برای دستگاه‌های متصل به شبکهٔ خصوصی از نشانی Tailscale و برای دوستان خارج از آن از نشانی تونل امن استفاده کنید. سایت و اتصال بازی از یک سرور استفاده می‌کنند.","A quieter kind of competition":"رقابتی آرام و هوشمندانه",
         "MOONLIT STUDY · NIGHTFALL CHESS":"مطالعه زیر نور ماه · شطرنج شبانه","Your next move awaits.":"حرکت بعدی در انتظار شماست.",
+        "Think Beyond The Board.":"فراتر از صفحه بیندیشید.","A new dimension of chess.":"بُعدی تازه از شطرنج.",
         "A quieter kind of competition. Settle in, find your rhythm, and let the game unfold.":"رقابتی آرام و هوشمندانه. آسوده بنشینید، ریتم خود را پیدا کنید و بگذارید بازی پیش برود.",
-        "Play now":"شروع بازی","Explore the Academy":"ورود به آکادمی","Play against AI":"بازی با هوش مصنوعی",
+        "Play Now":"همین حالا بازی کنید","Explore":"کاوش کنید","Explore Academy":"ورود به آکادمی","Explore the Academy":"ورود به آکادمی",
+        "Home":"خانه","Academy":"آکادمی","Chess puzzles":"معماهای شطرنج",
+        "Sharpen your tactics with a real position.":"با حل یک وضعیت واقعی، تاکتیک خود را تقویت کنید.",
+        "Play online":"آنلاین بازی کنید","Meet a friend for a live match.":"با دوستی یک بازی زنده انجام دهید.",
+        "Board perspective":"نمای صفحه","Flat 2D board":"صفحهٔ دوبعدی","Cinematic 3D perspective":"نمای سه‌بعدی سینمایی","2D":"دوبعدی","3D":"سه‌بعدی","Play against AI":"بازی با هوش مصنوعی",
         "Play a friend locally":"بازی محلی با دوست","Choose your challenge":"حریف خود را انتخاب کنید","One board, two players":"یک صفحه، دو بازیکن",
         "Practice at your own pace.":"با آرامش و گام‌به‌گام تمرین کنید.","Opening explorer":"کاوش گشایش‌ها",
         "Review openings from real master games.":"گشایش‌ها را از بازی‌های واقعی استادان مرور کنید.","MOONLIT STUDY":"مطالعه زیر نور ماه",
@@ -3662,7 +3679,7 @@
       let achievementProgress=[];
       let dailyChallenge=null,dailyChallengeMode=false,reviewRetryMode=false,loadedMoments=[];
       let playerProfile={username:"Player",avatarData:""},pendingProfileAvatar=null;
-      let boardTheme="sage",pieceTheme="symbols",visualTheme="default",settingsReturnScreen="lobby",settingsPausedMatch=false;
+      let boardTheme="sage",pieceTheme="symbols",boardView="2d",visualTheme="default",settingsReturnScreen="lobby",settingsPausedMatch=false;
       let currentPuzzle=null,puzzleState=null,puzzleSelected=null,puzzleTargets=[],puzzleHintText="",puzzleHintSquare=null,puzzleMode=false,puzzleSolved=false,puzzleCursor=0,puzzleColor="w",puzzleReturnMode="ai",puzzleReplyTimer=null,puzzleWrongAttempts=0;
       let puzzleTotal=0,puzzleNextIndex=0,currentPuzzleIndex=-1,puzzleSolvedCount=0,puzzlePageCache=[],puzzlePageStart=-1,puzzleTimerStarted=0,puzzleTimerInterval=null,puzzleLoading=false,puzzleLoadError="",puzzleDatasetReady=false,puzzleStatusPromise=null;
       function puzzleApiUrl(path) {
@@ -4906,8 +4923,9 @@
         $("puzzleGameForward").disabled=!redoStack.length||boardAnimating;
         $("puzzleGameNext").disabled=!puzzleSolved;
       }
-      function appendPiece(container,piece,className="piece") {
-        if(pieceTheme==="symbols") {
+      function appendPiece(container,piece,className="piece",use3dPieces=false) {
+        const activePieceTheme=use3dPieces?"set-3d_staunton":pieceTheme;
+        if(activePieceTheme==="symbols") {
           const span=document.createElement("span");
           span.className=`${className} ${colorOf(piece)==="w"?"white":"black"}`;
           span.textContent=symbols[piece]||"";
@@ -4919,7 +4937,7 @@
         image.className=`piece-image ${className}`;
         image.alt="";
         image.draggable=false;
-        image.src=pieceImageUrl(piece);
+        image.src=pieceImageUrl(piece,activePieceTheme);
         container.append(image);
       }
       function pieceImageUrl(piece,theme=pieceTheme) {
@@ -5844,7 +5862,7 @@
           if(checkKing&&same(checkKing,[r,c])) sq.classList.add("check");
           const target=legalTargets.find(m=>same(m.to,[r,c]));
           if(target) { sq.classList.add("target"); if(state.board[r][c]||target.enPassant) sq.classList.add("capture"); }
-          if(p)appendPiece(sq,p);
+          if(p)appendPiece(sq,p,"piece",boardView==="3d");
           if(puzzleMode&&puzzleHintSquare&&same(puzzleHintSquare,[r,c]))sq.classList.add("puzzle-hint-source");
           if((orientation==="w"&&c===0)||(orientation==="b"&&c===7)) { const rank=document.createElement("span");rank.className="coordinate rank-coordinate";rank.textContent=8-r;sq.append(rank); }
           if((orientation==="w"&&r===7)||(orientation==="b"&&r===0)) { const file=document.createElement("span");file.className="coordinate";file.textContent="abcdefgh"[c];sq.append(file); }
@@ -6644,6 +6662,25 @@
           });
         } else if(page==="puzzles"&&profileStats.skillAnswered&&!currentPuzzle&&!puzzleLoading)void nextPuzzle();
       }
+      function openLobbyPage(page,focusGameOptions=false) {
+        if(matchActive) {
+          showToast(isPersian?"ابتدا بازی فعلی را تمام کنید.":"Finish the current match before leaving it.");
+          return;
+        }
+        showLobby();
+        switchLobbyPage(page);
+        if(focusGameOptions) {
+          document.querySelector("#lobby .lobby-grid").scrollIntoView({
+            behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth",
+            block:"center"
+          });
+        } else if(page==="puzzles") {
+          $("puzzleSection").scrollIntoView({
+            behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth",
+            block:"start"
+          });
+        }
+      }
       function showSettingsPanel(panel) {
         document.querySelectorAll("[data-settings-content]").forEach(section=>{section.hidden=section.dataset.settingsContent!==panel;});
         document.querySelectorAll("[data-settings-panel]").forEach(button=>{
@@ -6723,6 +6760,16 @@
         }
         applyAppearance();
       }
+      function setBoardView(view,persist=false) {
+        if(!["2d","3d"].includes(view))throw new Error("Choose a supported board perspective.");
+        boardView=view;
+        $("boardFrame").dataset.view=view;
+        $("boardView2dButton").setAttribute("aria-pressed",String(view==="2d"));
+        $("boardView3dButton").setAttribute("aria-pressed",String(view==="3d"));
+        renderBoard();
+        if(persist)try{localStorage.setItem("nightfall-chess-board-view-v1",view);}
+        catch(error){showToast(`Board perspective could not be saved: ${error.message}`);}
+      }
       function loadAppearance() {
         try {
           const saved=localStorage.getItem("nightfall-chess-appearance-v1");
@@ -6737,8 +6784,17 @@
           boardTheme="sage";pieceTheme="symbols";
           showToast(`Board themes could not be loaded: ${error.message}`);
         }
+        try {
+          const savedView=localStorage.getItem("nightfall-chess-board-view-v1");
+          if(savedView!==null&&!["2d","3d"].includes(savedView))throw new Error("Saved board perspective is invalid.");
+          boardView=savedView||"2d";
+        } catch(error) {
+          boardView="2d";
+          showToast(`Board perspective could not be loaded: ${error.message}`);
+        }
         loadVisualTheme();
         applyAppearance();
+        setBoardView(boardView);
       }
       function openTraining() {
         if(!$("settingsScreen").hidden)closeSettings();
@@ -9116,6 +9172,17 @@
         pendingProfileAvatar="";$("profileImage").value="";renderProfileAvatar($("profileAvatarPreview"),"");savePlayerProfile();
       });
       populateThemeOptions();
+      $("boardFrame").addEventListener("pointermove",event=>{
+        if(boardView!=="3d"||event.pointerType==="touch")return;
+        const bounds=event.currentTarget.getBoundingClientRect();
+        const x=(event.clientX-bounds.left)/bounds.width,y=(event.clientY-bounds.top)/bounds.height;
+        event.currentTarget.style.setProperty("--board-rotate-y",`${((x-.5)*8).toFixed(2)}deg`);
+        event.currentTarget.style.setProperty("--board-rotate-x",`${(9+(.5-y)*5).toFixed(2)}deg`);
+      });
+      $("boardFrame").addEventListener("pointerleave",event=>{
+        event.currentTarget.style.removeProperty("--board-rotate-x");
+        event.currentTarget.style.removeProperty("--board-rotate-y");
+      });
       $("board").addEventListener("contextmenu",event=>{if(mode==="online")event.preventDefault();});
       $("board").addEventListener("pointerdown",event=>{if(mode!=="online"||event.button!==2)return;const square=event.target.closest(".square");if(!square)return;onlineAnnotationDrag={pointerId:event.pointerId,from:onlineSquare(Number(square.dataset.row),Number(square.dataset.col)),to:""};event.preventDefault();});
       document.addEventListener("pointermove",event=>{if(onlineAnnotationDrag?.pointerId===event.pointerId)onlineAnnotationDrag.to=onlineSquareAtPoint(event.clientX,event.clientY);},{passive:true});
@@ -9145,6 +9212,8 @@
       document.addEventListener("keydown",event=>{if(event.key==="Escape"&&gameScreenEl.classList.contains("menu-open"))setGameMenu(false);});
       $("resetButton").addEventListener("click",startGame);
       $("flipButton").addEventListener("click",()=>{orientation=orientation==="w"?"b":"w";render();});
+      $("boardView2dButton").addEventListener("click",()=>setBoardView("2d",true));
+      $("boardView3dButton").addEventListener("click",()=>setBoardView("3d",true));
       $("movesTab").addEventListener("click",()=>showGameInfoTab("moves"));
       $("strategyTab").addEventListener("click",()=>showGameInfoTab("strategy"));
       $("undoButton").addEventListener("click",undo);
@@ -9173,6 +9242,9 @@
         else if(event.key==="End"){event.preventDefault();showFinalPosition();}
       });
       $("onlineTop").addEventListener("click",openOnline);
+      $("homeTop").addEventListener("click",()=>openLobbyPage("play"));
+      $("playTop").addEventListener("click",()=>openLobbyPage("play",true));
+      $("academyTop").addEventListener("click",openTraining);
       $("onlineBack").addEventListener("click",closeOnline);
       $("selfHostedServerUrl").addEventListener("change",()=>{
         try { saveSelfHostedServerAddress(); }
@@ -9217,6 +9289,8 @@
         $("openingExplorer").scrollIntoView({behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth",block:"start"});
         $("openingSearch").focus({preventScroll:true});
       });
+      $("homePuzzlesButton").addEventListener("click",()=>openLobbyPage("puzzles"));
+      $("homeOnlineButton").addEventListener("click",openOnline);
       $("lobbyStrength").addEventListener("input",()=>{
         $("strength").value=$("lobbyStrength").value;updateAiRating();
       });

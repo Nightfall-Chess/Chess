@@ -77,6 +77,8 @@ Completed games, imported PGNs, and saved Chess Moments are stored in browser In
 
 AI move searches run in the existing local Stockfish worker. The engine can calculate while the player sees the thinking indicator; the reply waits at least 2.7 seconds from the player's move before animating, unless calculation takes longer. Reduced-motion preferences intentionally disable piece animations.
 
+The homepage opens with **Your next move awaits.** and provides direct navigation to play, online matches, training, the Academy, Classroom, and settings. The default visual theme uses midnight navy with cyan and blue accents; the other website themes remain available. The active game includes a **2D / 3D** board-perspective switch; cinematic 3D uses the bundled Staunton piece set, perspective, depth, and lighting. Your selected board view is saved on the current device. Website themes and board-and-piece appearance remain configurable in **Settings**.
+
 ## Supabase online rooms and Classroom
 
 Supabase rooms and Classroom are static-site features backed by Supabase; neither uses the Node WebSocket server. Configure the required Supabase services, then publish the static files to GitHub Pages (including a repository site deployed beneath `/Chess/`).

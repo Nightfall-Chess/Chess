@@ -1,0 +1,149 @@
+/* Nightfall's cinematic game view and homepage typography. */
+html[data-theme] .brand-name {
+  font-family: "Segoe UI Variable", "Segoe UI", system-ui, sans-serif;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+}
+
+html[data-theme] .lobby-hero-copy {
+  font-family: "Segoe UI Variable", "Segoe UI", system-ui, sans-serif;
+}
+
+html[data-theme] .lobby-hero {
+  grid-template-columns: minmax(0, 1fr) minmax(0, .9fr);
+}
+
+html[data-theme] .hero-scene {
+  width: 100%;
+  min-width: 0;
+  justify-self: stretch;
+}
+
+html[data-theme] .hero-board-wrap {
+  width: min(64%, 250px);
+}
+
+html[data-theme] .lobby h1 {
+  font-size: clamp(42px, 5.3vw, 70px);
+  letter-spacing: -.06em;
+  text-wrap: balance;
+}
+
+html[data-theme] .lobby-hero .lobby-intro {
+  font-size: clamp(15px, 1.4vw, 18px);
+}
+
+html[data-theme] .board-view-switch {
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-items: center;
+  gap: 3px;
+  padding: 3px;
+  border: 1px solid var(--theme-line);
+  border-radius: 11px;
+  background: var(--theme-control);
+}
+
+html[data-theme] .board-view-switch button {
+  min-width: 39px;
+  min-height: 31px;
+  padding: 4px 9px;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--theme-muted);
+  font: 700 10px/1 "Segoe UI", system-ui, sans-serif;
+  cursor: pointer;
+}
+
+html[data-theme] .board-view-switch button[aria-pressed="true"] {
+  border-color: color-mix(in srgb, var(--theme-accent) 48%, var(--theme-line));
+  background: var(--theme-nav-active);
+  color: var(--theme-accent);
+  box-shadow: inset 0 1px #ffffff12, 0 2px 10px color-mix(in srgb, var(--theme-accent) 10%, transparent);
+}
+
+html[data-theme] .board-frame[data-view="3d"] {
+  position: relative;
+  z-index: 1;
+  overflow: visible;
+  perspective: 1200px;
+  perspective-origin: 50% 46%;
+  transform-style: preserve-3d;
+  isolation: isolate;
+}
+
+html[data-theme] .board-frame[data-view="3d"]::before {
+  position: absolute;
+  z-index: 0;
+  inset: 8px;
+  border: 1px solid color-mix(in srgb, var(--theme-gold) 34%, var(--theme-line));
+  border-radius: 9px;
+  background:
+    linear-gradient(145deg, color-mix(in srgb, var(--theme-gold) 24%, #342819), #171822 68%);
+  box-shadow: 0 18px 26px #0008, inset 0 1px #ffffff20;
+  content: "";
+  pointer-events: none;
+  transform: translateY(11px) translateZ(-15px);
+  transition: transform .35s cubic-bezier(.2,.7,.25,1), box-shadow .35s ease;
+}
+
+html[data-theme] .board-frame[data-view="3d"] .board {
+  position: relative;
+  z-index: 1;
+  transform: rotateX(var(--board-rotate-x, 9deg)) rotateY(var(--board-rotate-y, -1.5deg)) rotateZ(-.7deg) translateZ(8px);
+  transform-origin: 50% 56%;
+  transform-style: preserve-3d;
+  box-shadow: 0 12px 0 color-mix(in srgb, var(--theme-gold) 34%, #25201c), 0 23px 34px #0008, 0 0 0 1px #ffffff20;
+  transition: transform .32s cubic-bezier(.2,.7,.25,1), box-shadow .32s ease;
+  will-change: transform;
+}
+
+html[data-theme] .board-frame[data-view="3d"] .piece-image {
+  filter: drop-shadow(0 7px 4px #0009) drop-shadow(0 1px 1px #ffffff30);
+  transform: translateY(-2%) translateZ(12px);
+  transition: filter .2s ease, transform .2s ease;
+  transform-style: preserve-3d;
+}
+
+html[data-theme] .board-frame[data-view="3d"] .square:hover .piece-image {
+  filter: drop-shadow(0 11px 6px #000b) drop-shadow(0 1px 2px #ffffff45);
+  transform: translateY(-5%) translateZ(18px);
+}
+
+@media (max-width: 680px) {
+  html[data-theme] .lobby-hero {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  html[data-theme] .hero-scene {
+    min-height: 180px;
+    margin-top: -8px;
+  }
+
+  html[data-theme] .hero-board-wrap {
+    right: 9%;
+    bottom: 1%;
+    width: min(48%, 190px);
+  }
+
+  html[data-theme] .lobby h1 {
+    font-size: clamp(36px, 9vw, 50px);
+  }
+
+  html[data-theme] #gameScreen .board-view-switch {
+    justify-self: start;
+  }
+
+  html[data-theme] .board-frame[data-view="3d"] .board {
+    transform: rotateX(var(--board-rotate-x, 8deg)) rotateY(var(--board-rotate-y, 0deg)) translateZ(5px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html[data-theme] .board-frame[data-view="3d"]::before,
+  html[data-theme] .board-frame[data-view="3d"] .board,
+  html[data-theme] .board-frame[data-view="3d"] .piece-image {
+    transition: none;
+  }
+}
