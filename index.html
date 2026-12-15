@@ -1602,7 +1602,7 @@
     html[data-theme="pawns-journey"] { --bg:#19130f; --panel:#261d17; --panel-raised:#35281e; --line:#594535; --text:#f5ecdc; --muted:#bca991; --accent:#d6b77c; --accent-ink:#2a1d10; --light-square:#f0e2c8; --dark-square:#a17d59; }
   </style>
   <link rel="manifest" href="./manifest.webmanifest">
-  <link rel="stylesheet" href="./nightfall-redesign.css?v=43">
+  <link rel="stylesheet" href="./nightfall-redesign.css?v=44">
   <link rel="stylesheet" href="./orbit-enhancements.css?v=1">
   <link rel="stylesheet" href="./nightfall-themes.css?v=6">
   <link rel="stylesheet" href="./nightfall-visual-system.css?v=2">
@@ -1930,7 +1930,7 @@
   </style>
   <link rel="stylesheet" href="./orbit-chat.css">
   <link rel="stylesheet" href="./nightfall-3d-board.css?v=1">
-  <link rel="stylesheet" href="./nightfall-premium.css?v=4">
+  <link rel="stylesheet" href="./nightfall-premium.css?v=5">
 </head>
 <body>
   <svg class="icon-sprite" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">
@@ -1963,7 +1963,6 @@
         <button class="sound-toggle" id="homeTop" type="button"><svg class="ui-icon" aria-hidden="true"><use href="#icon-home"></use></svg>Home</button>
         <button class="sound-toggle" id="playTop" type="button"><svg class="ui-icon" aria-hidden="true"><use href="#icon-play"></use></svg>Play</button>
         <button class="sound-toggle" id="onlineTop" type="button"><svg class="ui-icon" aria-hidden="true"><use href="#icon-online"></use></svg>Online</button>
-        <button class="sound-toggle" id="trainingTop" type="button"><svg class="ui-icon" aria-hidden="true"><use href="#icon-training"></use></svg>Training</button>
         <button class="sound-toggle" id="academyTop" type="button"><svg class="ui-icon" aria-hidden="true"><use href="#icon-training"></use></svg>Academy</button>
         <button class="sound-toggle classroom-nav-button" id="classroomTop" type="button"><svg class="ui-icon" aria-hidden="true"><use href="#icon-classroom"></use></svg>Classroom</button>
         <button class="sound-toggle" id="settingsTop" type="button"><svg class="ui-icon" aria-hidden="true"><use href="#icon-settings"></use></svg>Settings</button>
@@ -2209,7 +2208,7 @@
             <section class="card classroom-participants-card"><div class="card-heading"><span class="card-title">Participants</span><span class="classroom-count-pill" id="classroomParticipantPill">0</span></div><p class="classroom-panel-note">Connected learners and their current board permissions.</p><ul class="classroom-participants" id="classroomParticipants"></ul><div class="classroom-empty" id="classroomParticipantsEmpty">Waiting for your students to join.</div></section>
             <section class="card classroom-annotations-card"><div class="card-heading"><span class="card-title">Board annotations</span><button class="classroom-clear-annotations" id="classroomClearAnnotations" type="button">Clear all</button></div><p class="classroom-panel-note">Annotations are visible to everyone in the room.</p><ul class="classroom-annotation-list" id="classroomAnnotationList"></ul><div class="classroom-empty" id="classroomAnnotationsEmpty">Right-drag a square to sketch an idea.</div></section>
             <section class="card classroom-analysis-card"><div class="card-heading"><span class="card-title">Engine analysis</span><span class="eyebrow">LOCAL STOCKFISH</span></div><p class="classroom-panel-note">Analysis runs privately in this browser. The Host can publish a result for everyone to see.</p><div class="classroom-analysis-actions"><button class="subtle-button" id="classroomAnalyzeButton" type="button">Analyze position</button><button class="subtle-button classroom-host-only" id="classroomPublishAnalysis" type="button" hidden disabled>Publish to room</button></div><p class="classroom-analysis-result" id="classroomPrivateAnalysis" aria-live="polite">Private analysis has not run.</p><div class="classroom-shared-analysis" id="classroomSharedAnalysis" hidden></div></section>
-            <section class="card classroom-chat-card"><div class="card-heading"><span class="card-title">Room chat</span><span class="eyebrow">MEMBERS ONLY</span></div><ol class="classroom-chat-messages" id="classroomChatMessages" aria-live="polite"></ol><p class="classroom-empty" id="classroomChatEmpty">Messages are visible to room participants.</p><form class="classroom-chat-form" id="classroomChatForm"><label class="sr-only" for="classroomChatInput">Message</label><input id="classroomChatInput" type="text" maxlength="1000" autocomplete="off" placeholder="Write a message"><button class="subtle-button" type="submit">Send</button></form></section>
+            <section class="card classroom-chat-card"><div class="card-heading"><span class="card-title">Room chat</span><span class="eyebrow">MEMBERS ONLY</span></div><ol class="classroom-chat-messages" id="classroomChatMessages" aria-live="polite"></ol><button class="classroom-chat-new-messages" id="classroomChatNewMessages" type="button" hidden></button><p class="classroom-empty" id="classroomChatEmpty">Messages are visible to room participants.</p><form class="classroom-chat-form" id="classroomChatForm"><label class="sr-only" for="classroomChatInput">Message</label><input id="classroomChatInput" type="text" maxlength="1000" autocomplete="off" dir="auto" placeholder="Write a message"><button class="subtle-button" type="submit">Send</button></form></section>
             <section class="card classroom-host-card classroom-host-only" id="classroomHostControls" hidden><div class="card-heading"><span class="card-title">Host controls</span><span class="eyebrow">ROOM MANAGEMENT</span></div><label class="classroom-lock-toggle"><input id="classroomLockToggle" type="checkbox"><span>Lock classroom to new guests</span></label><p class="classroom-panel-note">Existing participants may reconnect while the room is locked.</p><button class="subtle-button classroom-close-room" id="classroomCloseButton" type="button">Close classroom</button></section>
             <section class="card classroom-info-card"><span class="eyebrow">LIVE STUDY</span><p>The host sets the position, moves, orientation, and navigation. Participants can move only the colors assigned to them. Anyone may add or remove a teaching annotation.</p><div class="classroom-info-footer"><span>Room state is validated by the server</span><span id="classroomSyncVersion">SYNC · 0</span></div></section>
           </aside>
@@ -3478,12 +3477,13 @@
       let classroomClient=null,classroomRealtime=null,classroomRoomState=null,classroomRoomId="",classroomParticipantId="",classroomInvitationCode="";
       let classroomReturnScreen="lobby",classroomSelectedSquare="",classroomAnnotationColor="violet";
       let classroomConnecting=false,classroomPendingMove=null,classroomRefreshTimer=0,classroomPrivateResult=null,classroomAnalysisController=null;
+      let classroomRetryTimer=0,classroomRetryAttempt=0,classroomConnectionGeneration=0,classroomSubscribePending=null,classroomRealtimeConnected=false,classroomChatUnread=0,classroomChatSending=false,classroomChatGeneration=0;
       const classroomOwnEvents=new Set();
       let classroomOnlineUsers=new Set(),classroomChatMessages=[],classroomSavedGames=[];
       let classroomPointerDrag=null,classroomAnnotationDrag=null,classroomIgnoreClickUntil=0;
-      let onlineApi=null,onlineSubscription=null,onlineSubscriptionRoomId="",onlineWatchPromise=null,onlineRoomId="",onlineVersion=0,onlineSyncBusy=false,onlineSnapshotBusy=false,onlineRefreshTimer=0,onlinePlayers=[];
+      let onlineApi=null,onlineSubscription=null,onlineSubscriptionRoomId="",onlineWatchPromise=null,onlineRoomId="",onlineVersion=0,onlineSyncBusy=false,onlineSnapshotBusy=false,onlineRefreshTimer=0,onlineRetryTimer=0,onlineRetryAttempt=0,onlinePlayers=[];
       let onlineAnnotations=[],onlineAnnotationDrag=null;
-      let selfHostedSocket=null,selfHostedSocketGeneration=0,selfHostedRetryTimer=0,selfHostedConnectPending=null,selfHostedSession=null,selfHostedPaused=true,selfHostedRoom=null,selfHostedMovePending=false;
+      let selfHostedSocket=null,selfHostedSocketGeneration=0,selfHostedRetryTimer=0,selfHostedRetryAttempt=0,selfHostedConnectPending=null,selfHostedSession=null,selfHostedPaused=true,selfHostedRoom=null,selfHostedMovePending=false;
       let mode = "ai", humanColor = "w", aiThinking = false, gameOver = false;
       let stockfishWorker=null,stockfishReadyPromise=null,stockfishReadyResolve=null,stockfishReadyReject=null,stockfishReadyTimer=null,stockfishJob=null,stockfishQueue=Promise.resolve(),analysisGeneration=0,engineAnalysisGrades=[],engineAnalysisResult="";
       const stockfishSearchCache=new Map();
@@ -6804,13 +6804,13 @@
           $("statusText").textContent=gameOver?$("statusText").textContent:(mode==="ai"&&state.turn!==humanColor?"Training pause · AI will resume":"Training pause");
         }
         $("lobby").hidden=true;$("onlineScreen").hidden=true;$("settingsScreen").hidden=true;$("gameScreen").hidden=true;$("trainingScreen").hidden=false;
-        $("newGameTop").hidden=true;$("flipButton").hidden=true;$("trainingTop").hidden=true;
+        $("newGameTop").hidden=true;$("flipButton").hidden=true;
         $("trainingBack").textContent=trainingReturn==="game"?"← Back to game":trainingReturn==="online"?"← Back to online":"← Back to menu";
         renderLesson();renderQuickReviews($("openingSearch").value);
       }
       function closeTraining() {
         window.clearTimeout(lessonAnimationTimer);lessonAnimationTimer=0;
-        $("trainingScreen").hidden=true;$("trainingTop").hidden=false;
+        $("trainingScreen").hidden=true;
         if(trainingReturn==="game") {
           $("gameScreen").hidden=false;
           $("newGameTop").hidden=!gameOver;$("flipButton").hidden=false;$("newGameCard").hidden=matchActive;$("resetButton").hidden=!gameOver;
@@ -6841,6 +6841,8 @@
         if(matchActive&&mode!=="online")return;
         if(mode==="online") {
           pauseSelfHostedConnection();
+          window.clearTimeout(onlineRetryTimer);onlineRetryTimer=0;onlineRetryAttempt=0;
+          window.clearInterval(onlineRefreshTimer);onlineRefreshTimer=0;
           if(onlineSubscription){void onlineSubscription.unsubscribe().catch(()=>{});onlineSubscription=null;}
           onlineRoomId="";onlineVersion=0;matchActive=false;mode="ai";
         }
@@ -6874,6 +6876,8 @@
       }
       async function closeOnline() {
         pauseSelfHostedConnection();
+        window.clearTimeout(onlineRetryTimer);onlineRetryTimer=0;onlineRetryAttempt=0;
+        window.clearInterval(onlineRefreshTimer);onlineRefreshTimer=0;
         if(onlineSubscription){await onlineSubscription.unsubscribe().catch(()=>{});onlineSubscription=null;}
         onlineRoomId="";onlineVersion=0;
         $("onlineScreen").hidden=true;$("settingsScreen").hidden=true;$("classroomScreen").hidden=true;$("lobby").hidden=false;
@@ -6881,6 +6885,8 @@
       }
       async function returnToOnlineLobby() {
         pauseSelfHostedConnection();
+        window.clearTimeout(onlineRetryTimer);onlineRetryTimer=0;onlineRetryAttempt=0;
+        window.clearInterval(onlineRefreshTimer);onlineRefreshTimer=0;
         if(onlineSubscription){await onlineSubscription.unsubscribe().catch(()=>{});onlineSubscription=null;}
         onlineSubscriptionRoomId="";onlineRoomId="";onlineVersion=0;onlineMyColor="";onlinePlayers=[];
         selfHostedRoom=null;selfHostedSession=null;selfHostedMovePending=false;roomInviteCode="";
@@ -7007,11 +7013,18 @@
           return;
         }
         classroomConnecting=true;
+        const generation=++classroomConnectionGeneration;
         setClassroomConnection("connecting","Connecting to Supabase…");
         setClassroomNotice("Starting a secure Classroom session…");
         try {
           const client=await classroomGetClient();
+          if(generation!==classroomConnectionGeneration)return;
           const result=await client.invoke(operation,payload);
+          if(generation!==classroomConnectionGeneration)return;
+          if(classroomRoomId!==result.room.id) {
+            classroomChatMessages=[];classroomChatUnread=0;classroomChatGeneration++;classroomChatSending=false;
+            classroomRenderMessages({forceBottom:true});
+          }
           classroomParticipantId=result.userId||client.userId;
           classroomRoomState=result.room;
           classroomRoomId=result.room.id;
@@ -7027,19 +7040,7 @@
           setClassroomNotice("Restoring the latest saved room position…","ready");
           classroomSaveRecent(classroomRoomState);
           renderClassroomWorkspace();
-          classroomRealtime=await client.subscribe(classroomRoomId,{
-            status:(status,error)=>{
-              if(status==="SUBSCRIBED") {
-                setClassroomConnection("connected","Connected");
-                void classroomRefresh();
-              } else if(status==="CHANNEL_ERROR"||status==="TIMED_OUT") {
-                setClassroomConnection("error",error?.message||"Realtime connection failed.");
-                setClassroomNotice(error?.message||"Realtime connection failed.","error");
-              }
-            },
-            event:classroomHandleRealtimeEvent,
-            presence:classroomApplyPresence
-          });
+          await classroomSubscribeRealtime(generation);
           await classroomRefresh();
           void classroomLoadMessages();
           void classroomLoadGames();
@@ -7052,7 +7053,62 @@
             $("classroomWorkspace").hidden=true;$("classroomLanding").hidden=false;
           }
         } finally {
-          classroomConnecting=false;
+          if(generation===classroomConnectionGeneration)classroomConnecting=false;
+        }
+      }
+      function classroomScheduleReconnect(error,generation=classroomConnectionGeneration) {
+        if(generation!==classroomConnectionGeneration||!classroomClient||!classroomRoomId||classroomRetryTimer)return;
+        const text=error?.message||"Realtime connection failed.";
+        setClassroomConnection("error",text);
+        setClassroomNotice(`${text} Reconnecting…`,"error");
+        const delay=Math.min(30000,1000*2**Math.min(classroomRetryAttempt,5));
+        classroomRetryAttempt++;
+        classroomRetryTimer=window.setTimeout(async()=>{
+          classroomRetryTimer=0;
+          if(generation!==classroomConnectionGeneration||!classroomClient||!classroomRoomId)return;
+          const previous=classroomRealtime;classroomRealtime=null;
+          if(previous)try { await previous.unsubscribe(); }
+          catch(unsubscribeError) { console.error("Classroom Realtime cleanup failed:",unsubscribeError); }
+          try { await classroomSubscribeRealtime(generation); }
+          catch(reconnectError) { classroomScheduleReconnect(reconnectError,generation); }
+        },delay);
+      }
+      async function classroomSubscribeRealtime(generation=classroomConnectionGeneration) {
+        if(generation!==classroomConnectionGeneration||!classroomClient||!classroomRoomId)return;
+        if(classroomRealtime)return classroomRealtime;
+        if(classroomSubscribePending)return classroomSubscribePending;
+        const roomId=classroomRoomId;
+        const pending=classroomClient.subscribe(roomId,{
+          status:(status,error)=>{
+            if(generation!==classroomConnectionGeneration||roomId!==classroomRoomId)return;
+            if(status==="SUBSCRIBED") {
+              classroomRealtimeConnected=true;
+              window.clearTimeout(classroomRetryTimer);classroomRetryTimer=0;classroomRetryAttempt=0;
+              setClassroomConnection("connected","Connected");
+              void classroomRefresh();
+              void classroomLoadMessages();
+            } else if(status==="CHANNEL_ERROR"||status==="TIMED_OUT"||status==="CLOSED") {
+              classroomRealtimeConnected=false;
+              classroomScheduleReconnect(error,generation);
+            }
+          },
+          event:classroomHandleRealtimeEvent,
+          presence:classroomApplyPresence
+        });
+        classroomSubscribePending=pending;
+        try {
+          const subscription=await pending;
+          if(generation!==classroomConnectionGeneration||roomId!==classroomRoomId) {
+            await subscription.unsubscribe();
+            return null;
+          }
+          classroomRealtime=subscription;
+          return subscription;
+        } catch(error) {
+          classroomScheduleReconnect(error,generation);
+          throw error;
+        } finally {
+          if(classroomSubscribePending===pending)classroomSubscribePending=null;
         }
       }
       function classroomApplySnapshot(room) {
@@ -7067,8 +7123,11 @@
         }
         if(!$("classroomWorkspace").hidden) {
           renderClassroomWorkspace(previous);
-          setClassroomConnection("connected","Connected");
-          setClassroomNotice("This room is ready to share.","ready");
+          if(classroomRealtimeConnected)setClassroomConnection("connected","Connected");
+          setClassroomNotice(
+            classroomRealtimeConnected?"This room is ready to share.":"Your room state is saved. Reconnecting to live updates…",
+            classroomRealtimeConnected?"ready":""
+          );
         }
         if(previous&&previous.gameId!==room.gameId)void classroomLoadGames();
         if(room.closed)classroomHandleTerminal("closed");
@@ -7126,9 +7185,18 @@
         setClassroomNotice(text,"error");
       }
       function classroomDisconnect() {
+        classroomConnectionGeneration++;
+        classroomConnecting=false;
+        classroomRealtimeConnected=false;
+        classroomChatGeneration++;classroomChatSending=false;
+        classroomChatMessages=[];classroomChatUnread=0;$("classroomChatInput").value="";
+        classroomRenderMessages({forceBottom:true});
+        $("classroomChatForm").querySelector("button").disabled=false;
+        window.clearTimeout(classroomRetryTimer);classroomRetryTimer=0;classroomRetryAttempt=0;
         window.clearTimeout(classroomRefreshTimer);classroomRefreshTimer=0;
         if(classroomAnalysisController)classroomAnalysisController.abort();
         classroomAnalysisController=null;
+        classroomSubscribePending=null;
         if(classroomRealtime) {
           const subscription=classroomRealtime;classroomRealtime=null;
           void subscription.unsubscribe().catch(error=>console.error("Classroom Realtime cleanup failed:",error));
@@ -7136,7 +7204,7 @@
       }
       function leaveClassroom() {
         classroomDisconnect();
-        classroomPrivateResult=null;classroomChatMessages=[];classroomSavedGames=[];
+        classroomPrivateResult=null;classroomSavedGames=[];
         classroomRoomState=null;classroomSelectedSquare="";classroomPendingMove=null;
         classroomRoomId="";classroomParticipantId="";classroomInvitationCode="";
         classroomOnlineUsers.clear();
@@ -7706,24 +7774,62 @@
         details.textContent=`${samePosition?"":"Different position · "}${(analysis.lines?.[0]?.pv||[]).slice(0,8).join(" ")}`;
         container.append(title,details);
       }
+      function classroomRenderMessages({addedMessages=0,forceBottom=false}={}) {
+        const list=$("classroomChatMessages"),previousHeight=list.scrollHeight,previousTop=list.scrollTop;
+        const nearBottom=previousHeight-previousTop-list.clientHeight<=48;
+        list.replaceChildren();
+        $("classroomChatEmpty").hidden=classroomChatMessages.length>0;
+        for(const message of classroomChatMessages) {
+          const item=document.createElement("li"),name=document.createElement("strong"),body=document.createElement("span"),time=document.createElement("time");
+          item.className=`classroom-chat-message${message.user_id===classroomParticipantId?" own-message":""}${message.pending?" pending-message":""}`;
+          item.dataset.messageId=message.id;
+          name.dataset.noTranslate="true";name.textContent=message.display_name;
+          body.dir="auto";body.textContent=message.body;
+          time.dateTime=message.created_at;
+          time.textContent=message.pending?(isPersian?"در حال ارسال…":"Sending…"):new Date(message.created_at).toLocaleTimeString(isPersian?"fa-IR":undefined,{hour:"2-digit",minute:"2-digit"});
+          item.append(name,body,time);list.append(item);
+        }
+        if(forceBottom||nearBottom) {
+          list.scrollTop=list.scrollHeight;
+          classroomChatUnread=0;
+        } else {
+          list.scrollTop=previousTop;
+          classroomChatUnread+=addedMessages;
+        }
+        const button=$("classroomChatNewMessages");
+        button.hidden=classroomChatUnread===0;
+        button.textContent=isPersian?`${classroomChatUnread} پیام جدید · رفتن به پایین`:`${classroomChatUnread} new ${classroomChatUnread===1?"message":"messages"} · Jump to latest`;
+      }
+      function classroomScrollChatToLatest() {
+        const list=$("classroomChatMessages");
+        list.scrollTop=list.scrollHeight;
+        classroomChatUnread=0;
+        $("classroomChatNewMessages").hidden=true;
+      }
+      function classroomMergeMessages(messages,{forceBottom=false}={}) {
+        const combined=new Map(classroomChatMessages.map(message=>[message.id,message]));
+        let addedMessages=0;
+        for(const message of messages) {
+          if(!message||typeof message.id!=="string")continue;
+          const previous=combined.get(message.id);
+          if(!previous&&!message.pending)addedMessages++;
+          combined.set(message.id,{...previous,...message,pending:Boolean(message.pending)});
+        }
+        classroomChatMessages=Array.from(combined.values()).sort((a,b)=>{
+          const difference=Date.parse(a.created_at)-Date.parse(b.created_at);
+          return Number.isFinite(difference)&&difference!==0?difference:a.id.localeCompare(b.id);
+        }).slice(-100);
+        classroomRenderMessages({addedMessages,forceBottom});
+      }
       async function classroomLoadMessages() {
         if(!classroomClient||!classroomRoomId)return;
+        const roomId=classroomRoomId;
         try {
-          const result=await classroomClient.invoke("messages",{roomId:classroomRoomId});
-          classroomChatMessages=result.messages;
-          const list=$("classroomChatMessages");
-          list.replaceChildren();
-          $("classroomChatEmpty").hidden=classroomChatMessages.length>0;
-          for(const message of classroomChatMessages) {
-            const item=document.createElement("li"),name=document.createElement("strong"),body=document.createElement("span"),time=document.createElement("time");
-            item.className=`classroom-chat-message${message.user_id===classroomParticipantId?" own-message":""}`;
-            name.dataset.noTranslate="true";name.textContent=message.display_name;
-            body.textContent=message.body;
-            time.dateTime=message.created_at;time.textContent=new Date(message.created_at).toLocaleTimeString(isPersian?"fa-IR":undefined,{hour:"2-digit",minute:"2-digit"});
-            item.append(name,body,time);list.append(item);
-          }
-          list.scrollTop=list.scrollHeight;
+          const result=await classroomClient.invoke("messages",{roomId});
+          if(roomId!==classroomRoomId)return;
+          classroomMergeMessages(Array.isArray(result.messages)?result.messages:[]);
         } catch(error) {
+          if(roomId!==classroomRoomId)return;
           console.error("Classroom chat could not be loaded:",error);
           setClassroomNotice(`Room chat could not be loaded: ${error.message}`,"error");
         }
@@ -7731,18 +7837,30 @@
       async function classroomSendChat(event) {
         event.preventDefault();
         const input=$("classroomChatInput"),body=input.value.trim();
-        if(!body||!classroomClient||!classroomRoomId)return;
+        if(!body||!classroomClient||!classroomRoomId||classroomChatSending)return;
+        const requestId=crypto.randomUUID(),roomId=classroomRoomId;
+        const chatGeneration=classroomChatGeneration;
+        const optimistic={id:requestId,user_id:classroomParticipantId,display_name:classroomPlayerName(),body,created_at:new Date().toISOString(),pending:true};
         const button=$("classroomChatForm").querySelector("button");
-        button.disabled=true;
+        classroomChatSending=true;button.disabled=true;input.value="";
+        classroomMergeMessages([optimistic],{forceBottom:true});
         try {
-          await classroomClient.invoke("message",{roomId:classroomRoomId,body,requestId:crypto.randomUUID()});
-          input.value="";
-          await classroomLoadMessages();
+          const result=await classroomClient.invoke("message",{roomId,body,requestId});
+          if(roomId!==classroomRoomId||chatGeneration!==classroomChatGeneration)return;
+          if(!result.message)throw new Error("The server did not confirm the chat message.");
+          classroomMergeMessages([{...result.message,pending:false}]);
         } catch(error) {
+          if(roomId!==classroomRoomId||chatGeneration!==classroomChatGeneration)return;
           console.error("Classroom message could not be sent:",error);
+          classroomChatMessages=classroomChatMessages.filter(message=>message.id!==requestId);
+          classroomRenderMessages();
+          if(!input.value)input.value=body;
           setClassroomNotice(error.message,"error");showToast(error.message);
         } finally {
-          button.disabled=false;
+          if(chatGeneration===classroomChatGeneration) {
+            classroomChatSending=false;
+            button.disabled=false;
+          }
         }
       }
       async function classroomLoadGames() {
@@ -7806,6 +7924,11 @@
           if(classroomPrivateResult)classroomSend("publish-analysis",{analysis:classroomPrivateResult});
         });
         $("classroomChatForm").addEventListener("submit",event=>void classroomSendChat(event));
+        $("classroomChatMessages").addEventListener("scroll",()=>{
+          const list=$("classroomChatMessages");
+          if(list.scrollHeight-list.scrollTop-list.clientHeight<=48)classroomScrollChatToLatest();
+        },{passive:true});
+        $("classroomChatNewMessages").addEventListener("click",classroomScrollChatToLatest);
         $("classroomRefreshGames").addEventListener("click",()=>void classroomLoadGames());
         $("classroomSelectGame").addEventListener("click",classroomSelectSavedGame);
         $("classroomSavedGames").addEventListener("change",()=>{
@@ -7951,6 +8074,7 @@
       }
       function pauseSelfHostedConnection() {
         selfHostedPaused=true;clearTimeout(selfHostedRetryTimer);selfHostedRetryTimer=0;
+        selfHostedRetryAttempt=0;
         selfHostedSocketGeneration++;
         if(selfHostedConnectPending) {
           clearTimeout(selfHostedConnectPending.timeout);
@@ -7973,8 +8097,30 @@
       }
       function resumeSelfHostedConnection() {
         if(selfHostedConnectPending||!selfHostedSession||selfHostedPaused)return;
+        if(!navigator.onLine) {
+          setSelfHostedConnectionStatus(isPersian?"اتصال اینترنت در دسترس نیست؛ پس از اتصال دوباره تلاش می‌کنیم.":"Offline. The room will reconnect when your connection returns.",true);
+          return;
+        }
         void connectSelfHosted({type:"resume",code:selfHostedSession.code,token:selfHostedSession.token,url:selfHostedSession.url})
-          .catch(error=>console.warn("Online room reconnection failed:",error));
+          .catch(error=>{
+            console.warn("Online room reconnection failed:",error);
+            scheduleSelfHostedReconnect();
+          });
+      }
+      function scheduleSelfHostedReconnect() {
+        if(selfHostedPaused||!selfHostedSession||selfHostedRetryTimer||selfHostedConnectPending
+          ||selfHostedSocket?.readyState===WebSocket.OPEN)return;
+        if(!navigator.onLine) {
+          setSelfHostedConnectionStatus(isPersian?"اتصال اینترنت در دسترس نیست؛ پس از اتصال دوباره تلاش می‌کنیم.":"Offline. The room will reconnect when your connection returns.",true);
+          return;
+        }
+        const delay=Math.min(30000,750*2**Math.min(selfHostedRetryAttempt,6));
+        selfHostedRetryAttempt++;
+        setSelfHostedConnectionStatus(isPersian?"اتصال قطع شد؛ تلاش دوباره…":"Connection lost; retrying…",true);
+        selfHostedRetryTimer=window.setTimeout(()=>{
+          selfHostedRetryTimer=0;
+          resumeSelfHostedConnection();
+        },delay);
       }
       function connectSelfHosted(request) {
         selfHostedPaused=false;
@@ -8036,6 +8182,7 @@
                 resultRecorded=false;lastGameResult="";gameStartedAt=new Date();
               }
               selfHostedRoom=room;onlineMyColor=payload.color;roomInviteCode=room.code;onlineRoomId=room.id;
+              clearTimeout(selfHostedRetryTimer);selfHostedRetryTimer=0;selfHostedRetryAttempt=0;
               saveSelfHostedSession({url:endpoint,code:room.code,token:payload.token,color:payload.color});
               $("roomCodeValue").textContent=room.code;$("createdRoom").hidden=false;
               $("copyInviteButton").disabled=false;$("shareInviteButton").disabled=false;
@@ -8066,10 +8213,7 @@
             if(generation!==selfHostedSocketGeneration)return;
             const pending=selfHostedConnectPending;
             if(pending){clearTimeout(pending.timeout);selfHostedConnectPending=null;pending.reject(new Error("The connection to the game server closed."));}
-            if(!selfHostedPaused&&selfHostedSession) {
-              setSelfHostedConnectionStatus(isPersian?"اتصال قطع شد؛ تلاش دوباره…":"Connection lost; reconnecting…",true);
-              selfHostedRetryTimer=setTimeout(resumeSelfHostedConnection,1500);
-            }
+            if(!selfHostedPaused&&selfHostedSession)scheduleSelfHostedReconnect();
           });
         });
       }
@@ -8192,6 +8336,22 @@
           onlineSnapshotBusy=false;
         }
       }
+      function scheduleOnlineReconnect(roomId,error) {
+        if(onlineRetryTimer||roomId!==onlineRoomId||mode!=="online"||gameOver)return;
+        console.warn("Online Realtime connection needs recovery:",error);
+        if(onlineRetryAttempt===0)showToast(isPersian?"اتصال زنده قطع شد؛ همگام‌سازی پشتیبان فعال است.":"Live updates disconnected; automatic sync remains active.");
+        const delay=Math.min(30000,1000*2**Math.min(onlineRetryAttempt,5));
+        onlineRetryAttempt++;
+        onlineRetryTimer=window.setTimeout(async()=>{
+          onlineRetryTimer=0;
+          if(roomId!==onlineRoomId||mode!=="online"||gameOver)return;
+          const previous=onlineSubscription;onlineSubscription=null;onlineSubscriptionRoomId="";
+          if(previous)try { await previous.unsubscribe(); }
+          catch(unsubscribeError) { console.warn("Online Realtime cleanup failed:",unsubscribeError); }
+          try { await watchOnlineRoom(roomId); }
+          catch(reconnectError) { scheduleOnlineReconnect(roomId,reconnectError); }
+        },delay);
+      }
       async function watchOnlineRoom(roomId) {
         if($("onlineTransport").value==="self-hosted")return null;
         if(onlineSubscription&&onlineSubscriptionRoomId===roomId)return onlineSubscription;
@@ -8213,13 +8373,20 @@
           const subscription=await api.subscribe(roomId,()=>{
             if(onlineRoomId===roomId)void syncOnlineRoom(true);
           },(status,error)=>{
-            if(status==="CHANNEL_ERROR"||status==="TIMED_OUT")console.warn("Online realtime status:",status,error);
+            if(status==="SUBSCRIBED") {
+              window.clearTimeout(onlineRetryTimer);onlineRetryTimer=0;onlineRetryAttempt=0;
+              if(onlineRoomId===roomId)void syncOnlineRoom(true);
+            } else if(status==="CHANNEL_ERROR"||status==="TIMED_OUT"||status==="CLOSED")scheduleOnlineReconnect(roomId,error||new Error(status));
           },annotations=>{onlineAnnotations=Array.isArray(annotations)?annotations:[];if(mode==="online"&&onlineRoomId===roomId)renderOnlineAnnotations();});
           onlineSubscription=subscription;
           return subscription;
         })();
         onlineWatchPromise=pending;
         try { return await pending; }
+        catch(error) {
+          scheduleOnlineReconnect(roomId,error);
+          throw error;
+        }
         finally { if(onlineWatchPromise===pending)onlineWatchPromise=null; }
       }
       let onlineJoinNoticeRoomId="";
@@ -9433,7 +9600,6 @@
       $("closeAnalysis").addEventListener("click",()=>{$("analysisBackdrop").classList.remove("open");analysisGeneration++;stopReviewAutoplay();});
       $("analysisBackdrop").addEventListener("click",event=>{if(event.target===$("analysisBackdrop")){$("analysisBackdrop").classList.remove("open");analysisGeneration++;stopReviewAutoplay();}});
       $("promotionBackdrop").addEventListener("click",e=>{if(e.target===$("promotionBackdrop"))$("promotionBackdrop").classList.remove("open");});
-      $("trainingTop").addEventListener("click",openTraining);
       $("trainingBack").addEventListener("click",closeTraining);
       $("previousLesson").addEventListener("click",()=>selectLesson(currentLesson-1));
       $("nextTrainingPiece").addEventListener("click",nextPieceLesson);
@@ -9463,9 +9629,27 @@
           if(!navigator.connection?.saveData)whenBrowserIdle(()=>{void ensureStockfish().catch(error=>console.warn("Stockfish preload failed; it will be retried when needed.",error));},8000);
         },1200);
       },{once:true});
+      window.addEventListener("offline",()=>{
+        if(mode==="online"&&$("onlineTransport").value==="self-hosted"&&selfHostedSession) {
+          setSelfHostedConnectionStatus(isPersian?"اتصال اینترنت در دسترس نیست؛ پس از اتصال دوباره تلاش می‌کنیم.":"Offline. The room will reconnect when your connection returns.",true);
+        }
+      });
+      window.addEventListener("online",()=>{
+        if(mode==="online"&&$("onlineTransport").value==="self-hosted")scheduleSelfHostedReconnect();
+      });
+      document.addEventListener("visibilitychange",()=>{
+        if(document.hidden)return;
+        if(classroomRoomId&&classroomClient) {
+          void classroomRefresh();
+          void classroomLoadMessages();
+        }
+        if(mode==="online"&&onlineRoomId)void syncOnlineRoom(true);
+        if(mode==="online"&&$("onlineTransport").value==="self-hosted"&&selfHostedSession
+          &&selfHostedSocket?.readyState!==WebSocket.OPEN&&!selfHostedConnectPending)scheduleSelfHostedReconnect();
+      });
       for(const eventName of ["pointerenter","focus","pointerdown"]) {
         $("lobbyAiMode")?.addEventListener(eventName,()=>{warmOpeningDatabase();void ensureStockfish().catch(()=>{});},{once:true,passive:true});
-        $("trainingTop")?.addEventListener(eventName,warmOpeningDatabase,{once:true,passive:true});
+        $("academyTop")?.addEventListener(eventName,warmOpeningDatabase,{once:true,passive:true});
       }
       ensureTwentyMoveLines();void loadRecentGames();loadProfileStats();loadPlayerProfile();loadAppearance();loadLessonProgress();loadMusicSettings();void registerOfflineSupport();void requestPersistentStorage();renderJourney();renderDailyChallenge();
       reviewStudySide=openingSideFor(quickReviews[quickReviewIndex]);renderQuickReviews();

@@ -82,7 +82,7 @@ async function initialize() {
             } catch (trackError) {
               reject(trackError);
             }
-          } else if (status === "CHANNEL_ERROR" || status === "TIMED_OUT") {
+          } else if (status === "CHANNEL_ERROR" || status === "TIMED_OUT" || status === "CLOSED") {
             clearTimeout(timeout);
             reject(error || new Error(`Private Classroom channel status: ${status}`));
           }

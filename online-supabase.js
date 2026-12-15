@@ -58,7 +58,7 @@ async function initialize() {
           if (status === "SUBSCRIBED") {
             clearTimeout(timeout);
             resolve();
-          } else if (status === "CHANNEL_ERROR" || status === "TIMED_OUT") {
+          } else if (status === "CHANNEL_ERROR" || status === "TIMED_OUT" || status === "CLOSED") {
             clearTimeout(timeout);
             reject(err || new Error(`Realtime channel status: ${status}`));
           }

@@ -19,8 +19,10 @@ test("the 2D and 3D board controls update, persist, and render cinematic pieces"
   assert.match(css, /\.board-frame\[data-view="3d"\][\s\S]*perspective:/);
 });
 
-test("the mobile game layout gives the chessboard the full available column", async () => {
+test("the mobile game layout fits the board and keeps the closed menu drawer clipped", async () => {
   const css = await readFile(new URL("../nightfall-premium.css", import.meta.url), "utf8");
   assert.match(css, /@media \(max-width: 900px\)[\s\S]*?html\[data-theme\] #gameScreen\.layout\s*\{\s*display:\s*block;/);
   assert.match(css, /html\[data-theme\] #gameScreen \.board-frame\s*\{\s*width:\s*min\(100%, var\(--board-size\)\);/);
+  assert.match(css, /@media \(max-width: 820px\)[\s\S]*?html\[data-theme\] #gameScreen\.layout > \.side-panel\s*\{[^}]*clip-path:\s*inset\(0 0 0 100%\)/);
+  assert.match(css, /html\[data-theme\] #gameScreen\.layout\.menu-open > \.side-panel\s*\{[^}]*clip-path:\s*inset\(0\)/);
 });

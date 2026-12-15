@@ -1111,6 +1111,9 @@ html[lang="fa"] .settings-nav-button.active, html[lang="fa"] .lesson-item.active
 .classroom-chat-message span { grid-column: 1 / -1; color: #c2c2d0; font-size: 10px; line-height: 1.55; overflow-wrap: anywhere; }
 .classroom-chat-message time { color: #81869a; font-size: 8px; }
 .classroom-chat-message.own-message { border-color: #b7a3ff20; background: #b7a3ff08; }
+.classroom-chat-message.pending-message { opacity: .68; }
+.classroom-chat-new-messages { justify-self: center; padding: 6px 10px; border: 1px solid #b7a3ff35; border-radius: 999px; background: #171629; color: #ded7ff; font: inherit; font-size: 9px; cursor: pointer; }
+.classroom-chat-new-messages:hover { border-color: #b7a3ff75; background: #211d38; }
 .classroom-chat-form { display: flex; gap: 6px; }
 .classroom-chat-form input { min-width: 0; min-height: 36px; flex: 1; padding: 8px 10px; border: 1px solid #ffffff16; border-radius: 8px; background: #0b0f18; color: #e2dfed; font-size: 10px; }
 .classroom-chat-form button { min-width: 50px; min-height: 36px; padding: 6px 9px; font-size: 9px; }

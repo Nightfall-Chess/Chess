@@ -1,16 +1,16 @@
-const CACHE_VERSION = "nightfall-v64";
+const CACHE_VERSION = "nightfall-v65";
 const STATIC_CACHE = `${CACHE_VERSION}-static`;
 const RUNTIME_CACHE = `${CACHE_VERSION}-runtime`;
 
 const CORE_ASSETS = [
   "./",
   "./index.html",
-  "./nightfall-redesign.css?v=43",
+  "./nightfall-redesign.css?v=44",
   "./nightfall-themes.css?v=6",
   "./nightfall-visual-system.css?v=2",
   "./nightfall-theme-contrast.css?v=5",
   "./nightfall-3d-board.css?v=1",
-  "./nightfall-premium.css?v=4",
+  "./nightfall-premium.css?v=5",
   "./assets/nightfall-king-mask.svg",
   "./assets/nightfall-menu-art.svg",
   "./orbit-enhancements.css?v=1",

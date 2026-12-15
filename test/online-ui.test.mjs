@@ -52,3 +52,14 @@ test("online chessboard orientation follows the player's assigned color", async 
   const html = await readFile(new URL("../index.html", import.meta.url), "utf8");
   assert.match(html, /humanColor=ownColor;orientation=ownColor;onlineMyColor=ownColor/);
 });
+
+test("online Realtime and self-hosted sockets reconnect with bounded backoff and room identity", async () => {
+  const html = await readFile(new URL("../index.html", import.meta.url), "utf8");
+  assert.match(html, /function scheduleOnlineReconnect\(roomId,error\) \{[\s\S]*?Math\.min\(30000,1000\*2\*\*Math\.min\(onlineRetryAttempt,5\)\)/);
+  assert.match(html, /if\(roomId!==onlineRoomId\|\|mode!=="online"\|\|gameOver\)return/);
+  assert.match(html, /if\(status==="SUBSCRIBED"\) \{[\s\S]*?void syncOnlineRoom\(true\)/);
+  assert.match(html, /onlineRefreshTimer=window\.setInterval/);
+  assert.match(html, /function scheduleSelfHostedReconnect\(\) \{[\s\S]*?Math\.min\(30000,750\*2\*\*Math\.min\(selfHostedRetryAttempt,6\)\)/);
+  assert.match(html, /if\(!navigator\.onLine\)[\s\S]*?Offline\. The room will reconnect when your connection returns/);
+  assert.match(html, /if\(!selfHostedPaused&&selfHostedSession\)scheduleSelfHostedReconnect\(\)/);
+});

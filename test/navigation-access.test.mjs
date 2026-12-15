@@ -25,9 +25,10 @@ test("the premium homepage exposes its original copy and working screen shortcut
   const html = await readFile(new URL("../index.html", import.meta.url), "utf8");
   assert.match(html, /<h1 id="lobbyTitle">Your next move awaits\.<\/h1>/);
   assert.match(html, /id="heroAcademyButton"[^>]*>Explore Academy<\/button>/);
-  for (const id of ["homeTop", "playTop", "onlineTop", "trainingTop", "academyTop", "classroomTop", "settingsTop", "homePuzzlesButton", "homeOnlineButton"]) {
+  for (const id of ["homeTop", "playTop", "onlineTop", "academyTop", "classroomTop", "settingsTop", "homePuzzlesButton", "homeOnlineButton"]) {
     assert.ok(html.includes(`id="${id}"`), `navigation is missing ${id}`);
   }
+  assert.equal(html.includes('id="trainingTop"'), false, "Academy is the single top-level entry to lessons and training");
   assert.match(html, /homeTop"\)\.addEventListener\("click",\(\)=>openLobbyPage\("play"\)\)/);
   assert.match(html, /playTop"\)\.addEventListener\("click",\(\)=>openLobbyPage\("play",true\)\)/);
   assert.match(html, /homePuzzlesButton"\)\.addEventListener\("click",\(\)=>openLobbyPage\("puzzles"\)\)/);
